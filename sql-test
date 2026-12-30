@@ -1,0 +1,252 @@
+CREATE TABLE IF NOT EXISTS `#__calorietracker_profiles` (
+    `k9x4m1` INT UNSIGNED NOT NULL,
+    `v2p8q7` ENUM('male', 'female') NOT NULL DEFAULT 'male',
+    `r5t3n9` DATE NULL DEFAULT NULL,
+    `b8w1z4` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `d4j7c2` DECIMAL(5,2) UNSIGNED NULL DEFAULT NULL,
+    `m6f9h3` ENUM('auto', 'manual') NOT NULL DEFAULT 'auto',
+    `p1s5y8` SMALLINT UNSIGNED NOT NULL DEFAULT 2000,
+    `q7l2x6` INT UNSIGNED NOT NULL DEFAULT 8000,
+    `t3n8v5` ENUM('lose', 'maintain', 'gain') NOT NULL DEFAULT 'maintain',
+    `w9k4b1` ENUM('mild', 'standard', 'intense') NOT NULL DEFAULT 'standard',
+    `z2r6d8` ENUM('auto', 'manual') NOT NULL DEFAULT 'auto',
+    `f5c1m9` SMALLINT UNSIGNED NULL DEFAULT NULL,
+    `h8j3p4` DECIMAL(6,1) UNSIGNED NULL DEFAULT NULL,
+    `n4y7s2` DECIMAL(6,1) UNSIGNED NULL DEFAULT NULL,
+    `x6q9l5` DECIMAL(6,1) UNSIGNED NULL DEFAULT NULL,
+    `c1v4t8` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `g7b2w3` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0,
+    `j3m8z6` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0,
+    `s9d5f1` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0,
+    `l2h6k4` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0,
+    `y5p1r7` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0,
+    `a8t9n2` DATETIME NOT NULL,
+    `e4x3q6` DATETIME NOT NULL,
+    PRIMARY KEY (`k9x4m1`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_goal_history` (
+    `p4m7z2` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `x9k1c5` INT UNSIGNED NOT NULL,
+    `v3n8r6` DATE NOT NULL,
+    `b6q2w9` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    `t1f5h4` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    `d8j3s7` DECIMAL(6,1) UNSIGNED NOT NULL DEFAULT 0.0,
+    `m2l9y1` DECIMAL(6,1) UNSIGNED NOT NULL DEFAULT 0.0,
+    `g5r4p8` DECIMAL(6,1) UNSIGNED NOT NULL DEFAULT 0.0,
+    `n7c6x3` DECIMAL(5,1) UNSIGNED NOT NULL DEFAULT 0.0,
+    `k3v1b5` SMALLINT UNSIGNED NOT NULL DEFAULT 2000,
+    `w4t8q2` INT UNSIGNED NOT NULL DEFAULT 8000,
+    `s9h2f6` ENUM('lose', 'maintain', 'gain') NOT NULL DEFAULT 'maintain',
+    `z1d7m4` ENUM('auto', 'manual') NOT NULL DEFAULT 'auto',
+    `y6p3l9` DATETIME NOT NULL,
+    PRIMARY KEY (`p4m7z2`),
+    UNIQUE KEY `u_9f2a4c` (`x9k1c5`, `v3n8r6`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_user_allergens` (
+    `m7q3r8` INT UNSIGNED NOT NULL,
+    `c4x9v2` INT UNSIGNED NOT NULL,
+    PRIMARY KEY (`m7q3r8`, `c4x9v2`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_user_nutrients` (
+    `t5b8n1` INT UNSIGNED NOT NULL,
+    `k2w6p9` INT UNSIGNED NOT NULL,
+    `f8j4s3` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`t5b8n1`, `k2w6p9`),
+    KEY `k_3d7e1a` (`t5b8n1`, `f8j4s3`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_meal_templates` (
+    `r6v2m9` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `h3x7c4` INT UNSIGNED NOT NULL,
+    `q9p1t5` VARCHAR(100) NOT NULL,
+    `z5l8b2` CHAR(5) NULL DEFAULT NULL,
+    `n1d4y7` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`r6v2m9`),
+    KEY `k_8a1c5f` (`h3x7c4`, `n1d4y7`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_diary_meals` (
+    `w8n3k6` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `s2f9p1` INT UNSIGNED NOT NULL,
+    `j7c4v8` DATE NOT NULL,
+    `b1m6x3` VARCHAR(100) NOT NULL,
+    `d9t2q5` CHAR(5) NULL DEFAULT NULL,
+    `g4r7z1` TINYINT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`w8n3k6`),
+    KEY `k_5b9d2e` (`s2f9p1`, `j7c4v8`, `g4r7z1`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_diary_entries` (
+    `c3p8v5` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `l9t1m4` INT UNSIGNED NOT NULL,
+    `x2k6b7` DATE NOT NULL,
+    `f7r3n2` INT UNSIGNED NOT NULL,
+    `q4w9d1` ENUM('bigfood', 'custom_product', 'custom_dish') NOT NULL DEFAULT 'bigfood',
+    `h8z2s6` INT UNSIGNED NULL DEFAULT NULL,
+    `m5j7y3` VARCHAR(255) NOT NULL,
+    `v1g4c9` VARCHAR(100) NULL DEFAULT NULL,
+    `t6x8p2` DECIMAL(10,2) UNSIGNED NOT NULL DEFAULT 100.00,
+    `n9b3f5` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `k4d1r8` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `s7l5w3` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `z2m9q6` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `p8h4t1` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `y3c7v9` SMALLINT UNSIGNED NULL DEFAULT NULL,
+    `r5n2j4` VARCHAR(255) NULL DEFAULT NULL,
+    `b9f6x1` JSON NULL DEFAULT NULL,
+    `d1k8g7` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    `w6s3m2` DATETIME NOT NULL,
+    `j4q5z8` DATETIME NOT NULL,
+    PRIMARY KEY (`c3p8v5`),
+    KEY `k_2e6f9b` (`l9t1m4`, `x2k6b7`, `f7r3n2`),
+    KEY `k_7c4a1d` (`f7r3n2`),
+    CONSTRAINT `fk_9a3b7c` FOREIGN KEY (`f7r3n2`)
+        REFERENCES `#__calorietracker_diary_meals` (`w8n3k6`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_daily_summaries` (
+    `g6t2p9` INT UNSIGNED NOT NULL,
+    `k1v8m3` DATE NOT NULL,
+    `r4x5c7` DECIMAL(9,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `d9n1w2` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `f3b7q6` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `s8j4z5` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `m2h9l1` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `v7y3t8` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    `p5c6r4` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `x9w2k8` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    `n4f1d3` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    `b6q8s9` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    `z1m5g2` DATETIME NOT NULL,
+    PRIMARY KEY (`g6t2p9`, `k1v8m3`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_daily_nutrients` (
+    `h2r9v4` INT UNSIGNED NOT NULL,
+    `t7m3x1` DATE NOT NULL,
+    `c5k8p6` INT UNSIGNED NOT NULL,
+    `w1n4b9` DECIMAL(20,12) UNSIGNED NOT NULL DEFAULT 0.000000000000,
+    PRIMARY KEY (`h2r9v4`, `t7m3x1`, `c5k8p6`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_custom_foods` (
+    `n8x2q4` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `p3f7c1` INT UNSIGNED NOT NULL,
+    `v9m4t6` ENUM('product', 'dish') NOT NULL DEFAULT 'product',
+    `k6b1r8` VARCHAR(200) NOT NULL,
+    `d2w5z9` ENUM('g', 'ml') NOT NULL DEFAULT 'g',
+    `s4j8h3` DECIMAL(10,2) UNSIGNED NULL DEFAULT NULL,
+    `g7l2y5` DECIMAL(10,2) UNSIGNED NULL DEFAULT NULL,
+    `x1c9n4` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `m5p3v7` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `t8r6k2` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `f2q4b9` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `z6h1d3` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `w9s7m8` VARCHAR(100) NULL DEFAULT NULL,
+    `j3t5x6` DECIMAL(10,2) UNSIGNED NULL DEFAULT NULL,
+    `c4v2g1` SMALLINT UNSIGNED NULL DEFAULT NULL,
+    `r7k9p5` DATETIME NOT NULL,
+    `y1n6l4` DATETIME NOT NULL,
+    PRIMARY KEY (`n8x2q4`),
+    KEY `k_4f8b2c` (`p3f7c1`, `v9m4t6`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_custom_dish_ingredients` (
+    `b5k3t9` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `x7m1v4` INT UNSIGNED NOT NULL,
+    `p2r8c6` ENUM('bigfood', 'custom') NOT NULL DEFAULT 'bigfood',
+    `w4n9f1` INT UNSIGNED NOT NULL,
+    `g8q5s3` VARCHAR(255) NOT NULL,
+    `d1z7h2` DECIMAL(10,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `m9j4y6` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `t3c6l8` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    PRIMARY KEY (`b5k3t9`),
+    KEY `k_6d1e8a` (`x7m1v4`),
+    CONSTRAINT `fk_4c8e2f` FOREIGN KEY (`x7m1v4`)
+        REFERENCES `#__calorietracker_custom_foods` (`n8x2q4`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_custom_food_nutrients` (
+    `v4p9k2` INT UNSIGNED NOT NULL,
+    `r8t1m5` INT UNSIGNED NOT NULL,
+    `c6w3x7` DECIMAL(20,12) UNSIGNED NOT NULL DEFAULT 0.000000000000,
+    PRIMARY KEY (`v4p9k2`, `r8t1m5`),
+    CONSTRAINT `fk_7b2d5a` FOREIGN KEY (`v4p9k2`)
+        REFERENCES `#__calorietracker_custom_foods` (`n8x2q4`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_custom_food_allergens` (
+    `s9m2f6` INT UNSIGNED NOT NULL,
+    `h4x8n3` INT UNSIGNED NOT NULL,
+    PRIMARY KEY (`s9m2f6`, `h4x8n3`),
+    CONSTRAINT `fk_1e9a4b` FOREIGN KEY (`s9m2f6`)
+        REFERENCES `#__calorietracker_custom_foods` (`n8x2q4`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_activity_types` (
+    `q2v7b4` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `k9r3p8` VARCHAR(150) NOT NULL,
+    `m4t6x1` VARCHAR(50) NOT NULL,
+    `d8c2w5` DECIMAL(5,2) UNSIGNED NOT NULL DEFAULT 3.50,
+    `f1n9s7` ENUM('minutes', 'steps') NOT NULL DEFAULT 'minutes',
+    `z5h4j3` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    `g3l8y2` TINYINT(1) UNSIGNED NOT NULL DEFAULT 1,
+    PRIMARY KEY (`q2v7b4`),
+    UNIQUE KEY `u_5a7c9e` (`m4t6x1`),
+    KEY `k_9e3f1b` (`g3l8y2`, `z5h4j3`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_activity_logs` (
+    `t4w8n6` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `c1m5r9` INT UNSIGNED NOT NULL,
+    `v6p2k3` DATE NOT NULL,
+    `x8f4b7` INT UNSIGNED NULL DEFAULT NULL,
+    `h2z9q1` VARCHAR(150) NOT NULL,
+    `s5d3m8` SMALLINT UNSIGNED NULL DEFAULT NULL,
+    `j9l7g4` INT UNSIGNED NULL DEFAULT NULL,
+    `p3y1t5` DECIMAL(8,2) UNSIGNED NOT NULL DEFAULT 0.00,
+    `n7c6w2` TINYINT(1) UNSIGNED NOT NULL DEFAULT 0,
+    `k4r8v9` DATETIME NOT NULL,
+    PRIMARY KEY (`t4w8n6`),
+    KEY `k_1b5d7f` (`c1m5r9`, `v6p2k3`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__calorietracker_measurements` (
+    `f6x2m8` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `w3k9p1` INT UNSIGNED NOT NULL,
+    `r7v4t5` DATE NOT NULL,
+    `n2c8b6` DECIMAL(5,2) UNSIGNED NOT NULL,
+    `q5d1h9` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `z8s3j4` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `m1g7y2` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `p9l6x3` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `t4f5w8` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `c7n2v1` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `k3b9r6` ENUM('circumference', 'caliper', 'manual') NOT NULL DEFAULT 'circumference',
+    `h8q4d2` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `s2m7z5` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `j6p1g9` DECIMAL(5,1) UNSIGNED NULL DEFAULT NULL,
+    `v5x8c4` DECIMAL(4,1) UNSIGNED NULL DEFAULT NULL,
+    `d9t3l7` DECIMAL(4,1) UNSIGNED NULL DEFAULT NULL,
+    `y1r6k2` DATETIME NOT NULL,
+    `b4w5n3` DATETIME NOT NULL,
+    PRIMARY KEY (`f6x2m8`),
+    UNIQUE KEY `u_8c2e4a` (`w3k9p1`, `r7v4t5`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO `#__calorietracker_activity_types`
+    (`k9r3p8`, `m4t6x1`, `d8c2w5`, `f1n9s7`, `z5h4j3`, `g3l8y2`)
+VALUES
+    ('Ходьба (шаги)', 'walking_steps', 3.50, 'steps', 1, 1),
+    ('Ходьба в умеренном темпе', 'walking_moderate', 3.50, 'minutes', 2, 1),
+    ('Быстрая ходьба', 'walking_brisk', 4.30, 'minutes', 3, 1),
+    ('Бег трусцой', 'running_jog', 7.00, 'minutes', 4, 1),
+    ('Силовая тренировка', 'strength_training', 5.00, 'minutes', 5, 1),
+    ('Велосипед', 'cycling_moderate', 6.80, 'minutes', 6, 1),
+    ('Плавание', 'swimming_moderate', 6.00, 'minutes', 7, 1),
+    ('Фитнес / аэробика', 'fitness_cardio', 6.50, 'minutes', 8, 1),
+    ('Йога и растяжка', 'yoga_stretching', 2.50, 'minutes', 9, 1),
+    ('Активные домашние дела', 'housework_active', 3.30, 'minutes', 10, 1);
